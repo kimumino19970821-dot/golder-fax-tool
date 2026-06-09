@@ -410,7 +410,7 @@
       </div>
       <div class="doc-card" onclick="toggleCard(this)">
         <div class="doc-top">
-          <input type="checkbox" data-doc="身分証明書写し" data-return="4">
+          <input type="checkbox" data-doc="身分証明書写し" data-return="0">
           <span class="doc-name">身分証明書写し（運転免許証等）</span>
           <input type="number" class="doc-qty" value="1" min="1" max="20" onclick="event.stopPropagation()">
           <span class="doc-qty-label">通</span>
@@ -421,7 +421,7 @@
       </div>
       <div class="doc-card" onclick="toggleCard(this)">
         <div class="doc-top">
-          <input type="checkbox" data-doc="収入証明書写し" data-return="4">
+          <input type="checkbox" data-doc="収入証明書写し" data-return="0">
           <span class="doc-name">収入証明書写し（源泉徴収票等）</span>
           <input type="number" class="doc-qty" value="1" min="1" max="20" onclick="event.stopPropagation()">
           <span class="doc-qty-label">通</span>
@@ -432,7 +432,7 @@
       </div>
       <div class="doc-card" onclick="toggleCard(this)">
         <div class="doc-top">
-          <input type="checkbox" data-doc="住民票" data-return="4">
+          <input type="checkbox" data-doc="住民票" data-return="0">
           <span class="doc-name">住民票</span>
           <input type="number" class="doc-qty" value="1" min="1" max="20" onclick="event.stopPropagation()">
           <span class="doc-qty-label">通</span>
@@ -443,10 +443,21 @@
       </div>
       <div class="doc-card" onclick="toggleCard(this)">
         <div class="doc-top">
-          <input type="checkbox" data-doc="印鑑証明書" data-return="4">
+          <input type="checkbox" data-doc="印鑑証明書" data-return="0">
           <span class="doc-name">印鑑証明書</span>
           <input type="number" class="doc-qty" value="1" min="1" max="20" onclick="event.stopPropagation()">
           <span class="doc-qty-label">通</span>
+        </div>
+        <div class="doc-note-row">
+          <input type="text" class="doc-note-input" placeholder="備考" onclick="event.stopPropagation()">
+        </div>
+      </div>
+      <div class="doc-card" onclick="toggleCard(this)">
+        <div class="doc-top">
+          <input type="checkbox" data-doc="顔写真" data-return="0">
+          <span class="doc-name">顔写真</span>
+          <input type="number" class="doc-qty" value="1" min="1" max="20" onclick="event.stopPropagation()">
+          <span class="doc-qty-label">枚</span>
         </div>
         <div class="doc-note-row">
           <input type="text" class="doc-note-input" placeholder="備考" onclick="event.stopPropagation()">
@@ -563,7 +574,7 @@
     <!-- 返送依頼 -->
     <div id="p-return-section" class="hidden">
       <div class="return-box">
-        <div class="return-title">ご返送・ご提出をお願いする書類</div>
+        <div class="return-title">ご返送をお願いする書類</div>
         <table>
           <thead>
             <tr><th class="col-doc">書類名</th><th class="col-qty">部数</th><th class="col-note">備考</th></tr>
@@ -571,7 +582,7 @@
           <tbody id="p-return-tbody"></tbody>
         </table>
         <div class="return-deadline" id="p-return-deadline"></div>
-        <div class="return-note">※ ご署名・ご捺印・ご記入が必要な書類はご記入の上、ご提出書類とあわせて、同封の返送用封筒にてご返送くださいますようお願い申し上げます。</div>
+        <div class="return-note">※ ご署名・ご捺印（ご記入）の上、同封の返送用封筒にてご返送くださいますようお願い申し上げます。</div>
       </div>
     </div>
   </div>
@@ -671,12 +682,6 @@
         }
 
         const qtyStr = qty + unit;
-
-        // 提出のみ書類（お客様にご用意いただく証明書類。送付書類欄には載せず提出欄のみ）
-        if (returnType === '4') {
-          returnDocs.push({ name: docName, qty: qtyStr, note: 'ご提出' });
-          return;
-        }
 
         sendDocs.push({ name: docName, qty: qtyStr, note: noteText });
 
